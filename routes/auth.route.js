@@ -28,17 +28,15 @@ const authRouter = new express.Router();
 //     res.json(accessToken);
 // });
 
-
 authRouter.post("/login", async (req, res) => {
-    const { email, password } = req.body;
-    
-    try {
-        res.json(await login(email, password));
-    } catch (err) {
-        res.sendStatus(401);
-        return;
-    }
+  const { email, password } = req.body; // !TODO inndatavalidering
+
+  try {
+    res.json(await login(email, password));
+  } catch (err) {
+    res.sendStatus(401);
+    return;
+  }
 });
 
-
-export { authRouter }
+export { authRouter };

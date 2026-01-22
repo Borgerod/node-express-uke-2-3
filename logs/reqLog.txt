@@ -365,3 +365,15 @@ f5efa0c8-f861-412c-b53d-721eba7bc9b4	15012026	14:25:18	GET	undefined	/users
 7ebe4701-ffd8-49d0-88a3-79397229221f	15012026	14:27:23	POST	undefined	/auth/login
 f07f0dbe-3a82-4522-846e-d71ed70536cc	15012026	14:27:37	GET	undefined	/employees
 d629d0a2-d2f7-425f-bec2-90258f5ac225	15012026	14:27:51	GET	undefined	/employees
+a43564ec-d723-4cb2-af75-6faa37956fd9	20012026	13:10:47	POST	undefined	/login
+66e41819-b838-42da-b9d7-5e43b1a2f41a	20012026	13:22:04	GET	undefined	/users
+ee007d07-04ad-46d8-a14f-bedb46460b73	20012026	13:22:41	POST	undefined	/login
+f0629d6b-9094-4ef8-a624-d5580ececb79	20012026	13:22:58	POST	undefined	/login
+1cb58a34-b93b-440c-85d1-3825bc3d6a51	20012026	13:23:57	POST	undefined	/auth/login
+d32a1dde-f9ee-48f5-a5af-57a9abcf4af1	20012026	13:24:17	GET	undefined	/users
+fe3fdc99-f38e-49dc-b511-60688dd1f8ab	20012026	13:24:43	POST	undefined	/auth/login
+c36e836e-4c29-49dd-8b2f-5bdfed7fd8fb	20012026	13:26:44	GET	undefined	/users
+e9341025-6a80-4135-b8c1-705041efcbcd	20012026	13:26:48	GET	undefined	/users
+c2c557c2-36ac-43cd-a11a-22bacaf1804f	20012026	13:29:41	GET	undefined	/users
+0f0e60bd-fbdc-4099-9f00-189fa6147855	20012026	13:29:48	POST	undefined	/auth/login
+695e9042-14fe-43ce-aa07-21f1ed74ef7d	20012026	13:29:59	GET	undefined	/users

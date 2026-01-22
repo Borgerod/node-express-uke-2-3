@@ -1,30 +1,33 @@
 import { verifyToken } from "../controllers/auth.controller";
 
 export function isAuthenticated(validRoles = ["user"]) {
-    // validRoles: ["admin", "user", "self"]
+  // validRoles: ["admin", "user", "self"]
+  return (req, res, next) => {
+    if (!req.headers["authorization"]) {
+      res.sendStatus(401);
+      return;
+    }
 
-    return (req, res, next) => {
-        console.log("Headers",req.headers["authorization"]);
+    const payload = verifyToken(req.headers["authorization"].split(" ")[1]);
 
-        if (!req.headers["authorization"]) {
-            res.sendStatus(401);
-            return;
-        }
+    // Check "self"
 
-        const payload = verifyToken(req.headers["authorization"].split(" ")[1]);
+    // Check "admin"
+    if (validRoles.includes("admin") && payload.role !== "admin") {
+      if (!validRoles.includes("self")) {
+      }
+      if (validRoles.includes("self") && payload.id !== req.params?.id) {
+        res.sendStatus(403);
+        return;
+      }
+      res.sendStatus(403);
+      return;
+    }
 
-        // Check "self" X
+    // Check/default "user" – Default case
 
-        // Check "admin"3
-        if (validRoles.includes("admin") && payload.role !== "admin") {
-            res.sendStatus(403);
-            return;
-        }
+    req.payload = payload;
 
-        // Check/default "user"
-
-        req.payload = payload;
-
-        next();
-    };
+    next();
+  };
 }
