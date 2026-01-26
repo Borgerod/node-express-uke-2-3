@@ -1,38 +1,33 @@
 import { verifyToken } from "../controllers/auth.controller";
 
 export function isAuthenticated(validRoles = ["user"]) {
-    // validRoles: ["admin", "user", "self"]
-    return (req, res, next) => {
-        if (!req.headers["authorization"]) {
-            res.sendStatus(401);
-            return;
-        }
+  return (req, res, next) => {
+    let token;
+    if (req.headers["authorization"]) {
+      token = req.headers["authorization"].split(" ")[1];
+    } else if (req.cookies && req.cookies.accessToken) {
+      token = req.cookies.accessToken;
+    }
 
-        const payload = verifyToken(req.headers["authorization"].split(" ")[1]);
+    if (!token) {
+      res.sendStatus(401);
+      return;
+    }
 
-        
-        // Check "admin"
-        console.log(validRoles);
-        if (validRoles.includes("admin") && payload.role !== "admin") {
-            // "Admin"-role required
-            if (!validRoles.includes("self")) {
-                res.sendStatus(403);
-                return;
-            }
-            
-            console.log("Not admin, checking \"self\"");
-            
-            // Check "self"
-            if (payload?.user?.id !== req.params?.id) {
-                res.sendStatus(403);
-                return;
-            }
-        }
+    const payload = verifyToken(token);
 
-        // Check/default "user" – Default case
+    if (validRoles.includes("admin") && payload.role !== "admin") {
+      if (!validRoles.includes("self")) {
+        res.sendStatus(403);
+        return;
+      }
+      if (payload?.user?.id !== req.params?.id) {
+        res.sendStatus(403);
+        return;
+      }
+    }
 
-        req.payload = payload;
-
-        next();
-    };
+    req.payload = payload;
+    next();
+  };
 }

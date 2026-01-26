@@ -19,8 +19,7 @@ populateRoutes(app);
 
 // ...catch-all => 404
 app.use((req, res) => {
-    res.status(404).sendFile(path.join(process.cwd(), "view", "404.html"));
+  res.status(404).sendFile(path.join(process.cwd(), "view", "404.html"));
 });
-
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
