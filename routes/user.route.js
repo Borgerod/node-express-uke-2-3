@@ -6,76 +6,74 @@ import { isAuthenticated } from "../middleware/auth.middleware";
 const userRouter = new express.Router();
 
 userRouter.get("/", isAuthenticated(["admin"]), async (req, res) => {
-    const users = await userController.getUsers();
+  const users = await userController.getUsers();
 
-    console.log("GET /users", users)
+  console.log("GET /users", users);
 
-    res.json(users);
+  res.json(users);
 });
 
 userRouter.get("/:id", isAuthenticated(["admin", "self"]), async (req, res) => {
-    // Inndatavalidering !!
+  // Inndatavalidering !!
 
-    const user = await userController.getUserById(req.params?.id);
+  const user = await userController.getUserById(req.params?.id);
 
-    console.log(`GET /users/${req.params?.id}`, user);
+  console.log(`GET /users/${req.params?.id}`, user);
 
-    res.json(user);
+  res.json(user);
 });
 
 userRouter.post("/", async (req, res) => {
-    const { body } = req;
-    const { password } = body;
+  const { body } = req;
+  const { password } = body;
 
-    const hash = bcrypt.hashSync(password, 10);
-    body.password = hash;
+  const hash = bcrypt.hashSync(password, 10);
+  body.password = hash;
 
-    const result = await userController.createUser(body);
+  const result = await userController.createUser(body);
 
-    res.json(result);
+  res.json(result);
 });
 
 userRouter.patch("/:id", (req, res) => {
-    const { id } = req.params; 
-    const { body } = req;
+  const { id } = req.params;
+  const { body } = req;
 
-    const result = userController.updateUser(id, body);
+  const result = userController.updateUser(id, body);
 
-    res.json(result);
+  res.json(result);
 });
 
 userRouter.delete("/:id", (req, res) => {
-    const { id } = req.params;
+  const { id } = req.params;
 
-    userController.deleteUser(id);
+  userController.deleteUser(id);
 
-    res.sendStatus(204);
+  res.sendStatus(204);
 });
 
-
 userRouter.use((err, req, res, next) => {
-    if (req.headersSent) {
+  if (req.headersSent) {
+    return;
+  }
+
+  try {
+    const zodError = JSON.parse(err.message)[0].code;
+
+    switch (zodError) {
+      case "unrecognized_keys":
+        res.status(400).json({ success: false, error: "Bad request" });
         return;
     }
+  } catch (err) {}
 
-    try {
-        const zodError = JSON.parse(err.message)[0].code;
+  if (/(jwt)|(token)/i.test(err.name)) {
+    console.log("JWT/Token error");
+    res.status(401).json({ success: false });
+    return;
+  }
 
-        switch (zodError) {
-            case "unrecognized_keys":
-                res.status(400).json({ success: false, error: "Bad request" });
-                return;
-
-        }
-    } catch (err) { }
-
-    if (/(jwt)|(token)/i.test(err.name)) {
-        console.log("JWT/Token error");
-        res.status(401).json({ success: false });
-        return;
-    }
-
-    res.status(err?.cause ?? 400).json({ success: false, error: err });
-})
+  res.status(err?.cause ?? 400).json({ success: false, error: err });
+});
 
 export { userRouter };

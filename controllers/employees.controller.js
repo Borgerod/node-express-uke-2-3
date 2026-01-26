@@ -3,12 +3,17 @@ import { Employee, User } from "../models/index.js";
 export const getEmployees = async () => {
   try {
     const employees = await Employee.findAll({
-      include: [{
-        model: User,
-        as: "userAccount",
-        attributes: ["id", "email", "role"]
-      }],
-      order: [["lastname", "ASC"], ["firstname", "ASC"]]
+      include: [
+        {
+          model: User,
+          as: "userAccount",
+          attributes: ["id", "email", "role"],
+        },
+      ],
+      order: [
+        ["lastname", "ASC"],
+        ["firstname", "ASC"],
+      ],
     });
     return employees;
   } catch (error) {
@@ -20,11 +25,13 @@ export const getEmployees = async () => {
 export const getEmployeeById = async (id) => {
   try {
     const employee = await Employee.findByPk(id, {
-      include: [{
-        model: User,
-        as: "userAccount",
-        attributes: ["id", "email", "role"]
-      }]
+      include: [
+        {
+          model: User,
+          as: "userAccount",
+          attributes: ["id", "email", "role"],
+        },
+      ],
     });
 
     if (!employee) {
@@ -44,7 +51,7 @@ export const createEmployee = async (employeeData) => {
     return employee;
   } catch (error) {
     if (error.name === "SequelizeValidationError") {
-      throw new Error(error.errors.map(e => e.message).join(", "));
+      throw new Error(error.errors.map((e) => e.message).join(", "));
     }
     console.error("Error creating employee:", error);
     throw new Error("Failed to create employee");
@@ -63,7 +70,7 @@ export const updateEmployee = async (id, updateData) => {
     return employee;
   } catch (error) {
     if (error.name === "SequelizeValidationError") {
-      throw new Error(error.errors.map(e => e.message).join(", "));
+      throw new Error(error.errors.map((e) => e.message).join(", "));
     }
     console.error("Error updating employee:", error);
     throw new Error("Failed to update employee");
@@ -72,16 +79,19 @@ export const updateEmployee = async (id, updateData) => {
 
 export const upsertEmployee = async (id, employeeData) => {
   try {
-    const [employee, created] = await Employee.upsert({
-      id,
-      ...employeeData
-    }, {
-      returning: true
-    });
+    const [employee, created] = await Employee.upsert(
+      {
+        id,
+        ...employeeData,
+      },
+      {
+        returning: true,
+      },
+    );
 
     return {
       employee,
-      created // true if inserted, false if updated
+      created, // true if inserted, false if updated
     };
   } catch (error) {
     console.error("Error upserting employee:", error);
